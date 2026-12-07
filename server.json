@@ -1,12 +1,12 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.zannezheng/steam-low-price-mcp",
+  "name": "io.github.GameGeeker-Com/steam-low-price-mcp",
   "title": "Steam Low Price MCP",
   "description": "Compare real-time Steam & 11 authorized PC game store prices across 10 markets via GameGeeker.",
   "version": "1.0.0",
   "websiteUrl": "https://gamegeeker.com",
   "repository": {
-    "url": "https://github.com/zannezheng/steam-low-price-mcp",
+    "url": "https://github.com/GameGeeker-Com/steam-low-price-mcp",
     "source": "github"
   },
   "remotes": [
