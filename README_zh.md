@@ -21,9 +21,11 @@
 
 ## 效果预览
 
-### AI 对话实测呈现
+### 真实客户端实拍效果（OpenCode 原生输出，零美化）
 
-![Steam Low Price MCP AI 对话效果演示](./assets/hero-ai-chat-demo.png)
+![Steam Low Price MCP OpenCode 真实实拍效果](./assets/hero-opencode-zh.png)
+
+> 由本机真实 **OpenCode** 直连 `https://mcp.gamegeeker.com/mcp` 仅凭自然提问生成——无需任何额外提示词，自动渲染 Steam 游戏封面图、最低价结论、多家商店比价表与可点击主站签名购买链接。
 
 ### 16 秒完整流程演示（一行接入 → 提问查价 → 封面图 + 多商店比价表与购买链接）
 

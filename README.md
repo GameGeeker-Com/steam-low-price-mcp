@@ -21,9 +21,11 @@ Give your AI assistant instant access to live **Steam official prices**, **game 
 
 ## Visual Preview
 
-### AI Chat Result Showcase
+### Real Client Screenshot (OpenCode · Live Unedited Output)
 
-![Steam Low Price MCP AI Chat Demo](./assets/hero-ai-chat-demo.png)
+![Steam Low Price MCP real OpenCode screenshot](./assets/hero-opencode-en.png)
+
+> Captured directly from **OpenCode** connected to `https://mcp.gamegeeker.com/mcp` with a natural prompt — no custom system prompt required. The model automatically displays the Steam cover image, lowest-price highlight, store comparison table, and verified buy links.
 
 ### 16-Second Walkthrough (1-Line Install → Live Cover Art, Prices & Buy Links)
 
