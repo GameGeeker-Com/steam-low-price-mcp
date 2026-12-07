@@ -319,14 +319,14 @@ Look up the current PC game price by Steam AppID: returns the official Steam pri
 
 #### Real Response Example (`appid: 1091500`, `country: "US"`, `lang: "en"`)
 
-Captured live from `https://mcp.gamegeeker.com/mcp` (prices, timestamps, and short-lived signed outbound parameters `exp`/`sig` are generated fresh on every request):
+Captured live from `https://mcp.gamegeeker.com/mcp` (`content[0].text` returns the full pretty-printed JSON identical to `structuredContent`, so both `content`-only clients and `structuredContent`-aware clients receive every store offer and signed purchase URL; prices, timestamps, and short-lived `exp`/`sig` parameters are generated fresh on every request):
 
 ```json
 {
   "content": [
     {
       "type": "text",
-      "text": "Cyberpunk 2077 (US): best $15.50 (-77%) at Kinguin, Steam $17.99; 5 partner offer(s). Details: https://gamegeeker.com/games/cyberpunk-2077-1091500?market=US&utm_source=gg_mcp"
+      "text": "<JSON.stringify(structuredContent, null, 2)>"
     }
   ],
   "structuredContent": {

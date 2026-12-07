@@ -319,14 +319,14 @@ opencode mcp add steam-low-price --url https://mcp.gamegeeker.com/mcp
 
 #### 真实线上返回样例（`appid: 1091500`, `country: "US"`, `lang: "zh"`）
 
-以下内容实测拉取自 `https://mcp.gamegeeker.com/mcp`（价格、更新时间以及出站链接中的时效签名参数 `exp`/`sig` 均按每次请求实时生成）：
+以下内容实测拉取自 `https://mcp.gamegeeker.com/mcp`（`content[0].text` 直接返回与 `structuredContent` 完全一致的完整格式化 JSON，确保仅读取 `content[]` 的客户端与读取 `structuredContent` 的客户端均可拿到全部商店报价与主站签名购买链接；价格、更新时间及 `exp`/`sig` 均按每次请求实时生成）：
 
 ```json
 {
   "content": [
     {
       "type": "text",
-      "text": "赛博朋克 2077 (US): best $15.50 (-77%) at Kinguin, Steam $17.99; 5 partner offer(s). Details: https://gamegeeker.com/zh/games/cyberpunk-2077-1091500?market=US&utm_source=gg_mcp"
+      "text": "<JSON.stringify(structuredContent, null, 2)>"
     }
   ],
   "structuredContent": {

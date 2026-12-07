@@ -300,6 +300,7 @@ test("Live E2E: stdio bridge -> https://mcp.gamegeeker.com/mcp", async () => {
   assert.ok(!callRes.error, `Unexpected RPC error: ${JSON.stringify(callRes.error)}`);
 
   const structured = callRes.result.structuredContent;
+  assert.deepEqual(JSON.parse(callRes.result.content[0].text), structured);
   assert.equal(structured.steam_appid, 1091500);
   assert.equal(structured.market, "US");
   assert.equal(structured.currency, "USD");
