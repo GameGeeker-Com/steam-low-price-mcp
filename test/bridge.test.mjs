@@ -295,6 +295,7 @@ test("Live E2E: stdio bridge -> https://mcp.gamegeeker.com/mcp", async () => {
   assert.equal(listRes.id, 2);
   assert.equal(listRes.result.tools.length, 1);
   assert.equal(listRes.result.tools[0].name, "get_game_price");
+  assert.match(listRes.result.tools[0].description, /cover_image/);
 
   assert.equal(callRes.id, 3);
   assert.ok(!callRes.error, `Unexpected RPC error: ${JSON.stringify(callRes.error)}`);
@@ -302,6 +303,7 @@ test("Live E2E: stdio bridge -> https://mcp.gamegeeker.com/mcp", async () => {
   const structured = callRes.result.structuredContent;
   assert.deepEqual(JSON.parse(callRes.result.content[0].text), structured);
   assert.equal(structured.steam_appid, 1091500);
+  assert.equal(structured.cover_image, "https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg");
   assert.equal(structured.market, "US");
   assert.equal(structured.currency, "USD");
   assert.ok(structured.steam_price && typeof structured.steam_price.current === "number");

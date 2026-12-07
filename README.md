@@ -4,15 +4,60 @@ English | [简体中文](./README_zh.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![MCP Transport: Streamable HTTP & stdio](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%7C%20stdio-green.svg)](https://mcp.gamegeeker.com/mcp)
-[![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
+[![Coverage: Steam + 11 Stores · 10 Markets](https://img.shields.io/badge/Coverage-Steam%20%2B%2011%20Stores%20%C2%B7%2010%20Markets-8250df.svg)](https://gamegeeker.com)
+[![Auth: Free · No API Key](https://img.shields.io/badge/Auth-Free%20%C2%B7%20No%20API%20Key-0969da.svg)](https://mcp.gamegeeker.com/mcp)
+[![Clients: Claude Code · OpenCode · Codex · DSH · Cursor · ChatGPT · WorkBuddy](https://img.shields.io/badge/Clients-Claude%20Code%20%7C%20OpenCode%20%7C%20Codex%20%7C%20DSH%20%7C%20Cursor%20%7C%20ChatGPT%20%7C%20WorkBuddy-0f172a.svg)](#ai-client-setup-guides)
 
 Real-time **Steam & PC game lowest-price comparison MCP server** powered by [GameGeeker](https://gamegeeker.com).
 
-Give your AI assistant instant access to live **Steam official prices** alongside **11 authorized partner stores** (GAMIVO, Eneba, Kinguin, CDKeys, Green Man Gaming, Humble Bundle, Fanatical, GOG, and more) across **10 major pricing markets** (`US`, `CN`, `HK`, `JP`, `DE`, `FR`, `GB`, `PL`, `NO`, `CA`) plus linked regions (e.g., `IT -> DE`, `SG -> US`), complete with discount percentages and direct purchase links.
+Give your AI assistant instant access to live **Steam official prices**, **game cover art (`cover_image`)**, and up to **11 authorized partner stores** (Kinguin, GAMIVO, Eneba, CDKeys, Green Man Gaming, Humble Bundle, Fanatical, GOG, and more) across **10 major pricing markets** (`US`, `CN`, `HK`, `JP`, `DE`, `FR`, `GB`, `PL`, `NO`, `CA`) plus linked regions (e.g. `IT -> DE`, `SG -> US`), complete with discount percentages and verified purchase links.
 
 - **Free & No Login**: Ready to use immediately — no account, no API key, no configuration required.
 - **Zero-Install Remote Endpoint**: Connect directly to `https://mcp.gamegeeker.com/mcp` via MCP Streamable HTTP.
-- **Zero-Dependency Local Bridge**: Includes an ultra-thin Node.js (`>= 18`) `stdio <-> Streamable HTTP` CLI (`npx -y steam-low-price-mcp`) for clients that only support local stdio MCP servers.
+- **Rich Output Ready**: Returns `cover_image`, structured multi-store prices, signed buy links, and built-in Markdown/CLI formatting guidance.
+- **Zero-Dependency Local Bridge**: Includes an ultra-thin Node.js (`>= 18`) `stdio <-> Streamable HTTP` CLI (`npx -y steam-low-price-mcp`) for stdio-only MCP clients.
+
+---
+
+## Visual Preview
+
+### AI Chat Result Showcase
+
+![Steam Low Price MCP AI Chat Demo](./assets/hero-ai-chat-demo.png)
+
+### 16-Second Walkthrough (1-Line Install → Live Cover Art, Prices & Buy Links)
+
+![Steam Low Price MCP Quick Walkthrough](./assets/demo-install-and-use.gif)
+
+> Prefer full 1080p/720p 30fps playback? Watch [demo-install-and-use.mp4](./assets/demo-install-and-use.mp4).
+
+### Example Markdown Rendering Inside AI Clients
+
+When called in Markdown-capable AI chats, `get_game_price` guides the model to render the Steam `cover_image`, best-deal highlight, and clickable store comparison table directly:
+
+<details>
+<summary><strong>Click to preview real Markdown output (Cyberpunk 2077 · AppID 1091500 · US)</strong></summary>
+
+<br/>
+
+![Cyberpunk 2077](https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg)
+
+**Cyberpunk 2077 (US · USD)** — Best price **$15.50 (-77%)** at **Kinguin** (Steam key), saving **$2.49** vs Steam Official (**$17.99**, -70%).
+
+| Store | Price | Original | Discount | Platform | Purchase |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| **Kinguin** *(Best)* | **$15.50** | ~~$67.39~~ | **-77%** | Steam | [Buy at Kinguin](https://gamegeeker.com/games/cyberpunk-2077-1091500?market=US&utm_source=gg_mcp) |
+| **GAMIVO** | **$15.83** | ~~$59.99~~ | **-74%** | Steam | [Buy at GAMIVO](https://gamegeeker.com/games/cyberpunk-2077-1091500?market=US&utm_source=gg_mcp) |
+| **Steam** *(Official)* | **$17.99** | ~~$59.99~~ | **-70%** | Steam | [Buy on Steam](https://gamegeeker.com/games/cyberpunk-2077-1091500?market=US&utm_source=gg_mcp) |
+| **Eneba** | **$24.02** | ~~$59.99~~ | **-60%** | GOG | [Buy at Eneba](https://gamegeeker.com/games/cyberpunk-2077-1091500?market=US&utm_source=gg_mcp) |
+| **GOG** | **$55.49** | ~~$59.99~~ | **-8%** | DRM-Free | [Buy on GOG](https://gamegeeker.com/games/cyberpunk-2077-1091500?market=US&utm_source=gg_mcp) |
+| **Humble Bundle** | **$59.99** | $59.99 | — | GOG | [Buy on Humble](https://gamegeeker.com/games/cyberpunk-2077-1091500?market=US&utm_source=gg_mcp) |
+
+*(Note: live MCP calls return fresh 24h signed direct outbound URLs `https://gamegeeker.com/api/affiliate/outbound?...` and `/api/store/outbound?...` per store.)*
+
+Full price history & regional chart: [View Cyberpunk 2077 on GameGeeker](https://gamegeeker.com/games/cyberpunk-2077-1091500?market=US&utm_source=gg_mcp)
+
+</details>
 
 ---
 
@@ -59,6 +104,186 @@ claude mcp add steam-low-price -- npx -y steam-low-price-mcp
 ```
 
 Verify installation with `claude mcp list`.
+
+<details>
+<summary><strong>▶ Watch Claude Code 10s Setup &amp; Query Demo</strong></summary>
+
+<br/>
+
+![Claude Code Demo](./assets/demo-claude-code.gif)
+
+HD 30fps MP4: [demo-claude-code.mp4](./assets/demo-claude-code.mp4)
+
+</details>
+
+---
+
+### OpenCode
+
+**Option 1 — Remote URL via CLI or `opencode.json` (Recommended):**
+
+Run one command to register globally:
+
+```bash
+opencode mcp add steam-low-price --url https://mcp.gamegeeker.com/mcp
+```
+
+Or add to your project `opencode.json` / global `~/.config/opencode/opencode.json` (or `opencode.jsonc`):
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "steam-low-price": {
+      "type": "remote",
+      "url": "https://mcp.gamegeeker.com/mcp",
+      "enabled": true
+    }
+  }
+}
+```
+
+**Option 2 — Local stdio (`npx`):**
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "steam-low-price": {
+      "type": "local",
+      "command": ["npx", "-y", "steam-low-price-mcp"],
+      "enabled": true
+    }
+  }
+}
+```
+
+Verify connection with `opencode mcp list`.
+
+<details>
+<summary><strong>▶ Watch OpenCode 10s Setup &amp; Query Demo</strong></summary>
+
+<br/>
+
+![OpenCode Demo](./assets/demo-opencode.gif)
+
+HD 30fps MP4: [demo-opencode.mp4](./assets/demo-opencode.mp4)
+
+</details>
+
+---
+
+### Codex (OpenAI Codex CLI)
+
+**Option 1 — Remote URL via CLI or `~/.codex/config.toml` (Recommended):**
+
+```bash
+codex mcp add steam-low-price --url https://mcp.gamegeeker.com/mcp
+```
+
+This writes the following section to `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.steam-low-price]
+url = "https://mcp.gamegeeker.com/mcp"
+```
+
+**Option 2 — Local stdio (`npx`):**
+
+```bash
+codex mcp add steam-low-price -- npx -y steam-low-price-mcp
+```
+
+Verify with `codex mcp list`.
+
+<details>
+<summary><strong>▶ Watch Codex CLI 10s Setup &amp; Query Demo</strong></summary>
+
+<br/>
+
+![Codex CLI Demo](./assets/demo-codex.gif)
+
+HD 30fps MP4: [demo-codex.mp4](./assets/demo-codex.mp4)
+
+</details>
+
+---
+
+### DSH Code (DeepSeek Harness)
+
+DSH natively supports Streamable HTTP MCP via `@deepseek-ai/dsh-mcp-client`.
+
+**Option 1 — Remote Streamable HTTP via `--patch` YAML (Recommended):**
+
+Create `steam-low-price-mcp.yml`:
+
+```yaml
+- insert:
+    - id: mcp-steam-low-price
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: steam-low-price
+        transport: streamable-http
+        url: https://mcp.gamegeeker.com/mcp
+```
+
+Launch with the overlay (or add the entry to your profile's user patch file):
+
+```bash
+dsh tui --patch ./steam-low-price-mcp.yml
+```
+
+Tools are registered as `mcp__steam-low-price__get_game_price`.
+
+**Option 2 — Local stdio (`npx`):**
+
+```yaml
+- insert:
+    - id: mcp-steam-low-price
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: steam-low-price
+        transport: stdio
+        command: npx
+        args: ['-y', 'steam-low-price-mcp']
+```
+
+<details>
+<summary><strong>▶ Watch DSH Code 10s Setup &amp; Query Demo</strong></summary>
+
+<br/>
+
+![DSH Code Demo](./assets/demo-dsh.gif)
+
+HD 30fps MP4: [demo-dsh.mp4](./assets/demo-dsh.mp4)
+
+</details>
+
+---
+
+### ChatGPT
+
+1. Open **Settings → Apps & Connectors → Advanced settings** and enable **Developer Mode**.
+2. Go to **Connectors → Create** (Add custom MCP connector).
+3. Enter:
+   - **Name**: `Steam Low Price`
+   - **MCP Server URL**: `https://mcp.gamegeeker.com/mcp`
+   - **Authentication**: `No authentication`
+4. Save and enable the connector in a new chat.
+
+---
+
+### WorkBuddy (沃克巴迪)
+
+WorkBuddy supports user-defined remote Streamable HTTP MCP servers inside its desktop UI:
+
+1. Open **WorkBuddy AI** and navigate to the **MCP / Connectors** settings panel.
+2. Click **Add Custom MCP Server**.
+3. Enter:
+   - **Name**: `steam-low-price`
+   - **Transport**: `Streamable HTTP`
+   - **URL**: `https://mcp.gamegeeker.com/mcp`
+4. Leave authentication empty, save, and enable it in your conversation.
 
 ---
 
@@ -157,18 +382,6 @@ Restart Claude Desktop after saving.
 
 ---
 
-### ChatGPT
-
-1. Open **Settings → Apps & Connectors → Advanced settings** and enable **Developer Mode**.
-2. Go to **Connectors → Create** (Add custom MCP connector).
-3. Enter:
-   - **Name**: `Steam Low Price`
-   - **MCP Server URL**: `https://mcp.gamegeeker.com/mcp`
-   - **Authentication**: `No authentication`
-4. Save and enable the connector in a new chat.
-
----
-
 ### Windsurf
 
 Add to `~/.codeium/windsurf/mcp_config.json`:
@@ -257,47 +470,9 @@ Open Cline's **MCP Servers → Configure MCP Servers** (`cline_mcp_settings.json
 
 ---
 
-### OpenCode
+### Doubao (豆包) Compatibility Note
 
-**Option 1 — Remote URL via CLI or `opencode.json` (Recommended):**
-
-Run one command to register globally:
-
-```bash
-opencode mcp add steam-low-price --url https://mcp.gamegeeker.com/mcp
-```
-
-Or add to your project `opencode.json` / global `~/.config/opencode/opencode.json` (or `opencode.jsonc`):
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "steam-low-price": {
-      "type": "remote",
-      "url": "https://mcp.gamegeeker.com/mcp",
-      "enabled": true
-    }
-  }
-}
-```
-
-**Option 2 — Local stdio (`npx`):**
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "mcp": {
-    "steam-low-price": {
-      "type": "local",
-      "command": ["npx", "-y", "steam-low-price-mcp"],
-      "enabled": true
-    }
-  }
-}
-```
-
-Verify connection with `opencode mcp list`.
+> The current **Doubao desktop app** does not expose a generic custom remote Streamable HTTP MCP URL entry point (only built-in first-party skills). If you want a Chinese desktop AI client that connects directly to `https://mcp.gamegeeker.com/mcp`, we recommend **WorkBuddy (沃克巴迪)** or **Cherry Studio** above.
 
 ---
 
@@ -307,7 +482,7 @@ This MCP server exposes one read-only, idempotent tool: **`get_game_price`**.
 
 ### `get_game_price`
 
-Look up the current PC game price by Steam AppID: returns the official Steam price plus up to 5 authorized GameGeeker partner store offers in the selected market's currency, each with a verified purchase link. Store availability rules for the caller's region are applied automatically.
+Look up the current PC game price by Steam AppID: returns the official Steam price, `cover_image` (Steam landscape header artwork), and up to 5 authorized GameGeeker partner store offers in the selected market's currency, each with a signed purchase link. Store availability rules for the caller's region are applied automatically.
 
 #### Input Parameters
 
@@ -319,7 +494,7 @@ Look up the current PC game price by Steam AppID: returns the official Steam pri
 
 #### Real Response Example (`appid: 1091500`, `country: "US"`, `lang: "en"`)
 
-Captured live from `https://mcp.gamegeeker.com/mcp` (`content[0].text` returns the full pretty-printed JSON identical to `structuredContent`, so both `content`-only clients and `structuredContent`-aware clients receive every store offer and signed purchase URL; prices, timestamps, and short-lived `exp`/`sig` parameters are generated fresh on every request):
+Captured live from `https://mcp.gamegeeker.com/mcp` (`content[0].text` returns the full pretty-printed JSON identical to `structuredContent`, so both `content`-only clients and `structuredContent`-aware clients receive `cover_image`, every store offer, and signed purchase URLs; prices, timestamps, and short-lived `exp`/`sig` parameters are generated fresh on every request):
 
 ```json
 {
@@ -337,6 +512,7 @@ Captured live from `https://mcp.gamegeeker.com/mcp` (`content[0].text` returns t
     "currency": "USD",
     "price_updated_at": "2026-12-07T04:10:15.481Z",
     "detail_url": "https://gamegeeker.com/games/cyberpunk-2077-1091500?market=US&utm_source=gg_mcp",
+    "cover_image": "https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg",
     "is_free": false,
     "best_price": {
       "current": 15.5,
@@ -345,7 +521,7 @@ Captured live from `https://mcp.gamegeeker.com/mcp` (`content[0].text` returns t
       "formatted": "$15.50",
       "store": "Kinguin",
       "platform": "Steam",
-      "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=19790&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=ZXrfG5_D-QopO_3b1-I5QrxnIDRsBET8Id1KILQf_4o"
+      "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=19790&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796723620&sig=pE7sZjq4cCGjK2b0JCI9ZBFdn-fHNvCvYAfH3Yz9UjY"
     },
     "steam_price": {
       "current": 17.99,
@@ -353,7 +529,7 @@ Captured live from `https://mcp.gamegeeker.com/mcp` (`content[0].text` returns t
       "discount_pct": 70,
       "formatted": "$17.99",
       "is_on_sale": true,
-      "url": "https://gamegeeker.com/api/store/outbound?vendor=steam&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=lvnWJ4o_YKhVNm-M_sgyjaLnFWV_W_oLGqTIKz9oxp4"
+      "url": "https://gamegeeker.com/api/store/outbound?vendor=steam&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796723620&sig=NH_nOBnXBiS--uSu6PWnhGGsOGmdidKi7ZGZ9cx1-xI"
     },
     "offers": [
       {
@@ -363,7 +539,7 @@ Captured live from `https://mcp.gamegeeker.com/mcp` (`content[0].text` returns t
         "discount_pct": 77,
         "formatted": "$15.50",
         "platform": "Steam",
-        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=19790&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=ZXrfG5_D-QopO_3b1-I5QrxnIDRsBET8Id1KILQf_4o"
+        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=19790&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796723620&sig=pE7sZjq4cCGjK2b0JCI9ZBFdn-fHNvCvYAfH3Yz9UjY"
       },
       {
         "store": "GAMIVO",
@@ -372,7 +548,7 @@ Captured live from `https://mcp.gamegeeker.com/mcp` (`content[0].text` returns t
         "discount_pct": 74,
         "formatted": "$15.83",
         "platform": "Steam",
-        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=123712&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=5ZUxD2JBLxaYg9YYORaDWW3Qnh_HQx_vHr1J0TsXiCk"
+        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=123712&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796723620&sig=ZiZz03vBTx3KHcx03GLUfNVXY_QgurNAHp0t4OGQo68"
       },
       {
         "store": "Eneba",
@@ -381,7 +557,7 @@ Captured live from `https://mcp.gamegeeker.com/mcp` (`content[0].text` returns t
         "discount_pct": 60,
         "formatted": "$24.02",
         "platform": "GOG",
-        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=189891&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=M9qLyrUbfNugvYZwpl1dOPUOoUGYkHe6TP-_MXjwHqM"
+        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=189891&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796723620&sig=Ze3HyDnPCoqFvpAXC0-ouUbD1LXfu_8s20-majlomHk"
       },
       {
         "store": "GOG",
@@ -390,7 +566,7 @@ Captured live from `https://mcp.gamegeeker.com/mcp` (`content[0].text` returns t
         "discount_pct": 8,
         "formatted": "$55.49",
         "platform": "DRM-Free",
-        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=110330&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=0FetRQjtHo6G2RenqUJX7l5oupHMKA4NM4lLccxV8Pg"
+        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=110330&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796723620&sig=YvS21K1I6kPYs9TKHVjW_BvPxeGkqc0A4yUU6cQP3Ws"
       },
       {
         "store": "Humble Bundle",
@@ -399,7 +575,7 @@ Captured live from `https://mcp.gamegeeker.com/mcp` (`content[0].text` returns t
         "discount_pct": 0,
         "formatted": "$59.99",
         "platform": "GOG",
-        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=304&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=OYptPzElvWd2BtpHC3WxADsl9Op3d8EE-HaOhauYFYM"
+        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=304&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796723620&sig=le4OBvpNyKBBjRZcSkEpAeDG4xWqt9OI2_8EzwBm19E"
       }
     ]
   }
@@ -414,8 +590,8 @@ Try asking your AI assistant:
 
 - *"Check the cheapest PC price for Cyberpunk 2077 (Steam AppID 1091500) in the US and compare it with Steam."*
 - *"Compare Elden Ring (1245620) prices across US, JP, and DE markets and give me the best purchase link."*
-- *"Is Baldur's Gate 3 (1086940) on sale right now? Show official Steam price vs partner stores in GB."*
-- *"帮我查一下赛博朋克 2077（AppID 1091500）在美区和国区的 Steam 价与授权商店最低价，附上购买链接。"*
+- *"Is Baldur's Gate 3 (1086940) on sale right now? Show cover art, official Steam price vs partner stores in GB."*
+- *"帮我查一下赛博朋克 2077（AppID 1091500）在美区和国区的 Steam 价与授权商店最低价，附上封面图和购买链接。"*
 
 ---
 
