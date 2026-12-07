@@ -259,9 +259,15 @@ claude mcp add steam-low-price -- npx -y steam-low-price-mcp
 
 ### OpenCode
 
-在项目或全局 `opencode.json` 中添加：
+**方式一：远程 URL 零安装（CLI 一键添加或写配置文件，推荐）**
 
-**方式一：远程 URL 零安装（推荐）**
+执行一条命令即可自动写入全局配置：
+
+```bash
+opencode mcp add steam-low-price --url https://mcp.gamegeeker.com/mcp
+```
+
+或手动添加到项目 `opencode.json` / 全局 `~/.config/opencode/opencode.json`（或 `opencode.jsonc`）：
 
 ```json
 {
@@ -290,6 +296,8 @@ claude mcp add steam-low-price -- npx -y steam-low-price-mcp
   }
 }
 ```
+
+配置后执行 `opencode mcp list` 即可确认状态为 `connected`。
 
 ---
 

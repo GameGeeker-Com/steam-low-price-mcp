@@ -259,9 +259,15 @@ Open Cline's **MCP Servers → Configure MCP Servers** (`cline_mcp_settings.json
 
 ### OpenCode
 
-Add to your `opencode.json`:
+**Option 1 — Remote URL via CLI or `opencode.json` (Recommended):**
 
-**Option 1 — Remote URL (Recommended):**
+Run one command to register globally:
+
+```bash
+opencode mcp add steam-low-price --url https://mcp.gamegeeker.com/mcp
+```
+
+Or add to your project `opencode.json` / global `~/.config/opencode/opencode.json` (or `opencode.jsonc`):
 
 ```json
 {
@@ -290,6 +296,8 @@ Add to your `opencode.json`:
   }
 }
 ```
+
+Verify connection with `opencode mcp list`.
 
 ---
 
