@@ -1,0 +1,47 @@
+{
+  "name": "steam-low-price-mcp",
+  "version": "1.0.0",
+  "description": "MCP server & lightweight stdio bridge to compare real-time Steam and 11 authorized PC game store prices across 10 markets via GameGeeker.",
+  "mcpName": "io.github.zannezheng/steam-low-price-mcp",
+  "type": "module",
+  "license": "MIT",
+  "author": "zannezheng",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "steam-low-price-mcp": "./bin/steam-low-price-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "README_zh.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "start": "node ./bin/steam-low-price-mcp.mjs",
+    "test": "node --test test/bridge.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "steam",
+    "steam-price",
+    "game-deals",
+    "pc-games",
+    "claude",
+    "cursor",
+    "chatgpt",
+    "gamegeeker"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zannezheng/steam-low-price-mcp.git"
+  },
+  "homepage": "https://github.com/zannezheng/steam-low-price-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/zannezheng/steam-low-price-mcp/issues"
+  },
+  "dependencies": {}
+}

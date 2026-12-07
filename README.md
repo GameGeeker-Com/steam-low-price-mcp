@@ -1,0 +1,435 @@
+# Steam Low Price MCP
+
+English | [简体中文](./README_zh.md)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![MCP Transport: Streamable HTTP & stdio](https://img.shields.io/badge/MCP-Streamable%20HTTP%20%7C%20stdio-green.svg)](https://mcp.gamegeeker.com/mcp)
+[![Node.js >= 18](https://img.shields.io/badge/Node.js-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
+
+Real-time **Steam & PC game lowest-price comparison MCP server** powered by [GameGeeker](https://gamegeeker.com).
+
+Give your AI assistant instant access to live **Steam official prices** alongside **11 authorized partner stores** (GAMIVO, Eneba, Kinguin, CDKeys, Green Man Gaming, Humble Bundle, Fanatical, GOG, and more) across **10 major pricing markets** (`US`, `CN`, `HK`, `JP`, `DE`, `FR`, `GB`, `PL`, `NO`, `CA`) plus linked regions (e.g., `IT -> DE`, `SG -> US`), complete with discount percentages and direct purchase links.
+
+- **Free & No Login**: Ready to use immediately — no account, no API key, no configuration required.
+- **Zero-Install Remote Endpoint**: Connect directly to `https://mcp.gamegeeker.com/mcp` via MCP Streamable HTTP.
+- **Zero-Dependency Local Bridge**: Includes an ultra-thin Node.js (`>= 18`) `stdio <-> Streamable HTTP` CLI (`npx -y steam-low-price-mcp`) for clients that only support local stdio MCP servers.
+
+---
+
+## Quick Start: Two Ways to Connect
+
+### Option 1: Remote Streamable HTTP URL — Zero Install (Recommended)
+
+If your AI client supports remote MCP servers (Streamable HTTP), paste this URL directly — no Node.js or local installation needed:
+
+```text
+https://mcp.gamegeeker.com/mcp
+```
+
+- **Transport**: Streamable HTTP
+- **Authentication**: None (free public access)
+
+### Option 2: Local stdio Bridge via `npx`
+
+For clients that only support local `stdio` MCP commands (requires **Node.js >= 18**):
+
+```json
+{
+  "command": "npx",
+  "args": ["-y", "steam-low-price-mcp"]
+}
+```
+
+---
+
+## AI Client Setup Guides
+
+### Claude Code
+
+**Option 1 — Remote URL (Recommended):**
+
+```bash
+claude mcp add --transport http steam-low-price https://mcp.gamegeeker.com/mcp
+```
+
+**Option 2 — Local stdio (`npx`):**
+
+```bash
+claude mcp add steam-low-price -- npx -y steam-low-price-mcp
+```
+
+Verify installation with `claude mcp list`.
+
+---
+
+### Cursor
+
+Add to your project's `.cursor/mcp.json` or global `~/.cursor/mcp.json`:
+
+**Option 1 — Remote URL (Recommended):**
+
+```json
+{
+  "mcpServers": {
+    "steam-low-price": {
+      "url": "https://mcp.gamegeeker.com/mcp"
+    }
+  }
+}
+```
+
+**Option 2 — Local stdio (`npx`):**
+
+```json
+{
+  "mcpServers": {
+    "steam-low-price": {
+      "command": "npx",
+      "args": ["-y", "steam-low-price-mcp"]
+    }
+  }
+}
+```
+
+---
+
+### VS Code / GitHub Copilot
+
+Add to your workspace `.vscode/mcp.json` (or run **MCP: Add Server** from the Command Palette):
+
+**Option 1 — Remote URL (Recommended):**
+
+```json
+{
+  "servers": {
+    "steam-low-price": {
+      "type": "http",
+      "url": "https://mcp.gamegeeker.com/mcp"
+    }
+  }
+}
+```
+
+**Option 2 — Local stdio (`npx`):**
+
+```json
+{
+  "servers": {
+    "steam-low-price": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "steam-low-price-mcp"]
+    }
+  }
+}
+```
+
+---
+
+### Claude Desktop & Claude Web
+
+**Option 1 — Remote Connector (Claude Web & Claude Desktop, Recommended):**
+
+1. Open **Settings → Connectors** (or **Integrations**).
+2. Click **Add custom connector**.
+3. Enter:
+   - **Name**: `Steam Low Price`
+   - **Remote MCP server URL**: `https://mcp.gamegeeker.com/mcp`
+4. Leave authentication empty and save.
+
+**Option 2 — Local stdio (`claude_desktop_config.json`):**
+
+- macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+- Windows: `%APPDATA%\Claude\claude_desktop_config.json`
+
+```json
+{
+  "mcpServers": {
+    "steam-low-price": {
+      "command": "npx",
+      "args": ["-y", "steam-low-price-mcp"]
+    }
+  }
+}
+```
+
+Restart Claude Desktop after saving.
+
+---
+
+### ChatGPT
+
+1. Open **Settings → Apps & Connectors → Advanced settings** and enable **Developer Mode**.
+2. Go to **Connectors → Create** (Add custom MCP connector).
+3. Enter:
+   - **Name**: `Steam Low Price`
+   - **MCP Server URL**: `https://mcp.gamegeeker.com/mcp`
+   - **Authentication**: `No authentication`
+4. Save and enable the connector in a new chat.
+
+---
+
+### Windsurf
+
+Add to `~/.codeium/windsurf/mcp_config.json`:
+
+**Option 1 — Remote URL (Recommended):**
+
+```json
+{
+  "mcpServers": {
+    "steam-low-price": {
+      "serverUrl": "https://mcp.gamegeeker.com/mcp"
+    }
+  }
+}
+```
+
+**Option 2 — Local stdio (`npx`):**
+
+```json
+{
+  "mcpServers": {
+    "steam-low-price": {
+      "command": "npx",
+      "args": ["-y", "steam-low-price-mcp"]
+    }
+  }
+}
+```
+
+---
+
+### Cherry Studio
+
+1. Open **Settings → MCP Servers → Add Server**.
+2. **Option 1 — Remote URL (Recommended)**:
+   - **Type**: `Streamable HTTP`
+   - **URL**: `https://mcp.gamegeeker.com/mcp`
+3. **Option 2 — Local stdio (`npx`)**:
+   - **Type**: `STDIO`
+   - **Command**: `npx`
+   - **Arguments**: `-y`, `steam-low-price-mcp`
+
+---
+
+### Chatbox
+
+1. Open **Settings → MCP → Add Server**.
+2. **Option 1 — Remote URL (Recommended)**:
+   - **Transport**: `HTTP` / `Streamable HTTP`
+   - **URL**: `https://mcp.gamegeeker.com/mcp`
+3. **Option 2 — Local stdio (`npx`)**:
+   - **Transport**: `STDIO`
+   - **Command**: `npx -y steam-low-price-mcp`
+
+---
+
+### Cline
+
+Open Cline's **MCP Servers → Configure MCP Servers** (`cline_mcp_settings.json`):
+
+**Option 1 — Remote URL (Recommended):**
+
+```json
+{
+  "mcpServers": {
+    "steam-low-price": {
+      "url": "https://mcp.gamegeeker.com/mcp",
+      "type": "streamableHttp"
+    }
+  }
+}
+```
+
+**Option 2 — Local stdio (`npx`):**
+
+```json
+{
+  "mcpServers": {
+    "steam-low-price": {
+      "command": "npx",
+      "args": ["-y", "steam-low-price-mcp"]
+    }
+  }
+}
+```
+
+---
+
+### OpenCode
+
+Add to your `opencode.json`:
+
+**Option 1 — Remote URL (Recommended):**
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "steam-low-price": {
+      "type": "remote",
+      "url": "https://mcp.gamegeeker.com/mcp",
+      "enabled": true
+    }
+  }
+}
+```
+
+**Option 2 — Local stdio (`npx`):**
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "steam-low-price": {
+      "type": "local",
+      "command": ["npx", "-y", "steam-low-price-mcp"],
+      "enabled": true
+    }
+  }
+}
+```
+
+---
+
+## Tool Reference
+
+This MCP server exposes one read-only, idempotent tool: **`get_game_price`**.
+
+### `get_game_price`
+
+Look up the current PC game price by Steam AppID: returns the official Steam price plus up to 5 authorized GameGeeker partner store offers in the selected market's currency, each with a verified purchase link. Store availability rules for the caller's region are applied automatically.
+
+#### Input Parameters
+
+| Parameter | Type | Required | Default | Description |
+| :--- | :--- | :---: | :--- | :--- |
+| `appid` | `integer` (`>= 1`) | **Yes** | — | Steam numeric AppID (e.g. `1091500` for *Cyberpunk 2077*, `292030` for *The Witcher 3: Wild Hunt*). |
+| `country` | `string` | No | Caller's region | 2-letter ISO shopping country. Supports 10 pricing markets (`US`, `CN`, `HK`, `JP`, `DE`, `FR`, `GB`, `PL`, `NO`, `CA`) plus linked countries (e.g. `IT -> DE`, `SG -> US`). |
+| `lang` | `"en" \| "zh"` | No | `"en"` | Language of the returned game `name` and `detail_url`. |
+
+#### Real Response Example (`appid: 1091500`, `country: "US"`, `lang: "en"`)
+
+Captured live from `https://mcp.gamegeeker.com/mcp` (prices, timestamps, and short-lived signed outbound parameters `exp`/`sig` are generated fresh on every request):
+
+```json
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Cyberpunk 2077 (US): best $15.50 (-77%) at Kinguin, Steam $17.99; 5 partner offer(s). Details: https://gamegeeker.com/games/cyberpunk-2077-1091500?market=US&utm_source=gg_mcp"
+    }
+  ],
+  "structuredContent": {
+    "steam_appid": 1091500,
+    "name": "Cyberpunk 2077",
+    "slug": "cyberpunk-2077-1091500",
+    "market": "US",
+    "currency": "USD",
+    "price_updated_at": "2026-12-07T04:10:15.481Z",
+    "detail_url": "https://gamegeeker.com/games/cyberpunk-2077-1091500?market=US&utm_source=gg_mcp",
+    "is_free": false,
+    "best_price": {
+      "current": 15.5,
+      "original": 67.39,
+      "discount_pct": 77,
+      "formatted": "$15.50",
+      "store": "Kinguin",
+      "platform": "Steam",
+      "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=19790&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=ZXrfG5_D-QopO_3b1-I5QrxnIDRsBET8Id1KILQf_4o"
+    },
+    "steam_price": {
+      "current": 17.99,
+      "original": 59.99,
+      "discount_pct": 70,
+      "formatted": "$17.99",
+      "is_on_sale": true,
+      "url": "https://gamegeeker.com/api/store/outbound?vendor=steam&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=lvnWJ4o_YKhVNm-M_sgyjaLnFWV_W_oLGqTIKz9oxp4"
+    },
+    "offers": [
+      {
+        "store": "Kinguin",
+        "current": 15.5,
+        "original": 67.39,
+        "discount_pct": 77,
+        "formatted": "$15.50",
+        "platform": "Steam",
+        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=19790&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=ZXrfG5_D-QopO_3b1-I5QrxnIDRsBET8Id1KILQf_4o"
+      },
+      {
+        "store": "GAMIVO",
+        "current": 15.83,
+        "original": 59.99,
+        "discount_pct": 74,
+        "formatted": "$15.83",
+        "platform": "Steam",
+        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=123712&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=5ZUxD2JBLxaYg9YYORaDWW3Qnh_HQx_vHr1J0TsXiCk"
+      },
+      {
+        "store": "Eneba",
+        "current": 24.02,
+        "original": 59.99,
+        "discount_pct": 60,
+        "formatted": "$24.02",
+        "platform": "GOG",
+        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=189891&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=M9qLyrUbfNugvYZwpl1dOPUOoUGYkHe6TP-_MXjwHqM"
+      },
+      {
+        "store": "GOG",
+        "current": 55.49,
+        "original": 59.99,
+        "discount_pct": 8,
+        "formatted": "$55.49",
+        "platform": "DRM-Free",
+        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=110330&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=0FetRQjtHo6G2RenqUJX7l5oupHMKA4NM4lLccxV8Pg"
+      },
+      {
+        "store": "Humble Bundle",
+        "current": 59.99,
+        "original": 59.99,
+        "discount_pct": 0,
+        "formatted": "$59.99",
+        "platform": "GOG",
+        "url": "https://gamegeeker.com/api/affiliate/outbound?linkId=304&appid=1091500&country=US&locale=en&source=gg_mcp&placement=mcp_offer&exp=1796715603&sig=OYptPzElvWd2BtpHC3WxADsl9Op3d8EE-HaOhauYFYM"
+      }
+    ]
+  }
+}
+```
+
+---
+
+## Example Prompts
+
+Try asking your AI assistant:
+
+- *"Check the cheapest PC price for Cyberpunk 2077 (Steam AppID 1091500) in the US and compare it with Steam."*
+- *"Compare Elden Ring (1245620) prices across US, JP, and DE markets and give me the best purchase link."*
+- *"Is Baldur's Gate 3 (1086940) on sale right now? Show official Steam price vs partner stores in GB."*
+- *"帮我查一下赛博朋克 2077（AppID 1091500）在美区和国区的 Steam 价与授权商店最低价，附上购买链接。"*
+
+---
+
+## CLI Usage & Development
+
+```bash
+# Show help or version
+npx -y steam-low-price-mcp --help
+npx -y steam-low-price-mcp --version
+
+# Override upstream endpoint if needed (defaults to https://mcp.gamegeeker.com/mcp)
+STEAM_LOW_PRICE_MCP_URL="https://mcp.gamegeeker.com/mcp" npx -y steam-low-price-mcp
+
+# Run local mock unit tests + live end-to-end tests
+npm test
+```
+
+---
+
+## Privacy, Terms & License
+
+- **Data Provider**: [GameGeeker](https://gamegeeker.com)
+- **Privacy Policy**: [https://gamegeeker.com/privacy](https://gamegeeker.com/privacy)
+- **Terms of Service**: [https://gamegeeker.com/terms](https://gamegeeker.com/terms)
+- **License**: [MIT](./LICENSE)
