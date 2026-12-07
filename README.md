@@ -21,11 +21,11 @@ Give your AI assistant instant access to live **Steam official prices**, **game 
 
 ## Visual Preview
 
-### Real Client Screenshot (OpenCode · Live Unedited Output)
+### AI Chat Result Showcase
 
-![Steam Low Price MCP real OpenCode screenshot](./assets/hero-opencode-en.png)
+![Steam Low Price MCP AI Chat Demo](./assets/hero-ai-chat-demo.png)
 
-> Captured directly from **OpenCode** connected to `https://mcp.gamegeeker.com/mcp` with a natural prompt — no custom system prompt required. The model automatically displays the Steam cover image, lowest-price highlight, store comparison table, and verified buy links.
+> Rendered from live `https://mcp.gamegeeker.com/mcp` response data (Cyberpunk 2077 · AppID `1091500` · US market), featuring real-time Steam official price, 5 authorized partner store offers, Steam `cover_image`, and signed buy links.
 
 ### 16-Second Walkthrough (1-Line Install → Live Cover Art, Prices & Buy Links)
 
@@ -163,13 +163,17 @@ Or add to your project `opencode.json` / global `~/.config/opencode/opencode.jso
 Verify connection with `opencode mcp list`.
 
 <details>
-<summary><strong>▶ Watch OpenCode 10s Setup &amp; Query Demo</strong></summary>
+<summary><strong>▶ Watch OpenCode 10s Setup &amp; Query Demo + Real Unedited Screenshot</strong></summary>
 
 <br/>
 
 ![OpenCode Demo](./assets/demo-opencode.gif)
 
 HD 30fps MP4: [demo-opencode.mp4](./assets/demo-opencode.mp4)
+
+**Unedited real OpenCode Web output** (natural prompt, zero custom system prompt):
+
+![Real OpenCode Web Output](./assets/hero-opencode-en.png)
 
 </details>
 

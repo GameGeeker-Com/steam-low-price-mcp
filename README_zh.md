@@ -21,11 +21,11 @@
 
 ## 效果预览
 
-### 真实客户端实拍效果（OpenCode 原生输出，零美化）
+### AI 对话效果预览
 
-![Steam Low Price MCP OpenCode 真实实拍效果](./assets/hero-opencode-zh.png)
+![Steam Low Price MCP AI 对话效果演示](./assets/hero-ai-chat-demo.png)
 
-> 由本机真实 **OpenCode** 直连 `https://mcp.gamegeeker.com/mcp` 仅凭自然提问生成——无需任何额外提示词，自动渲染 Steam 游戏封面图、最低价结论、多家商店比价表与可点击主站签名购买链接。
+> 基于 `https://mcp.gamegeeker.com/mcp` 真实线上实时返回数据渲染（《赛博朋克 2077》· AppID `1091500` · 美区），展示 Steam 官方价、5 家授权合作商店比价、Steam 横版封面图与主站签名购买链接。
 
 ### 16 秒完整流程演示（一行接入 → 提问查价 → 封面图 + 多商店比价表与购买链接）
 
@@ -163,13 +163,17 @@ opencode mcp add steam-low-price --url https://mcp.gamegeeker.com/mcp
 配置后执行 `opencode mcp list` 即可确认状态为 `connected`。
 
 <details>
-<summary><strong>▶ 展开查看 OpenCode 10 秒安装与查价动图</strong></summary>
+<summary><strong>▶ 展开查看 OpenCode 10 秒安装动图与真机实拍截图</strong></summary>
 
 <br/>
 
 ![OpenCode 教程演示](./assets/demo-opencode.gif)
 
 30fps 高清视频：[demo-opencode.mp4](./assets/demo-opencode.mp4)
+
+**OpenCode Web 真机原生输出实拍**（自然提问、零美化）：
+
+![OpenCode Web 真机实拍截图](./assets/hero-opencode-zh.png)
 
 </details>
 
